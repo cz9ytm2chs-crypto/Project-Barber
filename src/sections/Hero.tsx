@@ -26,13 +26,13 @@ export function Hero() {
           animate={{ scale: 1.06 }}
           transition={{ duration: 2.4, ease: glide, delay: 0.25 }}
         >
-          <Img name="hero" eager alt="A barber shaving a client's beard with a straight razor in a dim shop" sizes="100vw" />
+          <Img name="hero" eager alt="Барбер подравнивает клиенту бороду ножницами в полутёмном зале" sizes="100vw" />
         </motion.div>
         <motion.div className="hero__dim" style={{ opacity: dim }} />
       </motion.div>
 
       <h1 className="hero__title">
-        {['Your style.', 'Your rules.'].map((t, i) => (
+        {['Твой стиль.', 'Твои правила.'].map((t, i) => (
           <span className="line-mask" key={t}>
             <motion.span
               className="line"
@@ -53,14 +53,14 @@ export function Hero() {
         transition={{ duration: 1, delay: 1.7 }}
       >
         <p className="hero__lede">
-          A members-style barber club in the Warehouse District. Six chairs, no rush, a straight razor and a coffee while you wait.
+          Барбершоп в Складском квартале. Шесть кресел, никакой спешки, опасная бритва и кофе, пока ждёшь.
         </p>
         <div className="hero__ctas">
           <Magnetic href="#booking" className="btn btn--light">
-            Book an appointment
+            Записаться
           </Magnetic>
           <a href="#services" className="btn btn--ghost">
-            Explore services
+            Услуги и цены
           </a>
         </div>
       </motion.div>

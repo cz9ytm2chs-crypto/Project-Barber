@@ -2,18 +2,18 @@ import { Img } from '../components/Img'
 import { Lines, Wipe } from '../components/Motion'
 
 const shots = [
-  { img: 'g1', alt: 'Clipper work on the back of a client’s neck', cap: 'Neckline, Andre' },
-  { img: 'g2', alt: 'Close-up of a skin fade on a bearded client with tattoos', cap: 'Skin fade + beard' },
-  { img: 'g3', alt: 'Combs, clippers and pomade laid out on the bench', cap: 'The bench' },
-  { img: 'g4', alt: 'A hair dryer and scissors on dark wood', cap: 'Tools' },
-  { img: 'g5', alt: 'Barber cutting a client’s hair in a bright corner of the shop', cap: 'Scissor cut, Luka' },
-  { img: 'g6', alt: 'Barber blow-drying a client’s hair', cap: 'Finish' },
+  { img: 'g1', alt: 'Окантовка шеи машинкой', cap: 'Окантовка, Андрей' },
+  { img: 'g2', alt: 'Скин-фейд и борода крупным планом', cap: 'Скин-фейд и борода' },
+  { img: 'g3', alt: 'Расчёски, машинки и помада на рабочем столе', cap: 'Рабочий стол' },
+  { img: 'g4', alt: 'Фен и ножницы на тёмном дереве', cap: 'Инструменты' },
+  { img: 'g5', alt: 'Барбер стрижёт клиента ножницами у окна', cap: 'Стрижка ножницами, Лука' },
+  { img: 'g6', alt: 'Барбер сушит клиенту волосы феном', cap: 'Финальная укладка' },
 ]
 
 export function Gallery() {
   return (
     <section className="gallery" id="gallery" aria-labelledby="gallery-title">
-      <Lines id="gallery-title" className="gallery__title" lines={['From', 'the floor']} />
+      <Lines id="gallery-title" className="gallery__title" lines={['Из нашего', 'зала']} />
       <div className="gallery__grid">
         {shots.map((s, i) => (
           <figure className={`shot shot--${i + 1}`} key={s.img}>

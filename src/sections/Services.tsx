@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } 
 import { Img } from '../components/Img'
 import { Lines, Rise, glide } from '../components/Motion'
 import { services } from '../data'
+import { rub } from '../format'
 
 export function Services({ onPick }: { onPick: (id: string) => void }) {
   const reduce = useReducedMotion()
@@ -25,9 +26,9 @@ export function Services({ onPick }: { onPick: (id: string) => void }) {
       }}
     >
       <div className="services__head">
-        <Lines id="services-title" className="services__title" lines={['Services']} />
+        <Lines id="services-title" className="services__title" lines={['Услуги']} />
         <Rise className="services__note">
-          <p>Prices include the wash, hot towel and styling. Pick a service to go straight to booking.</p>
+          <p>В цену входят мытьё, горячее полотенце и укладка. Нажмите на услугу, чтобы сразу перейти к записи.</p>
         </Rise>
       </div>
 
@@ -54,8 +55,8 @@ export function Services({ onPick }: { onPick: (id: string) => void }) {
               </span>
               <span className="svc__name">{s.name}</span>
               <span className="svc__note">{s.note}</span>
-              <span className="svc__time">{s.minutes} min</span>
-              <span className="svc__price">${s.price}</span>
+              <span className="svc__time">{s.minutes} мин</span>
+              <span className="svc__price">{rub(s.price)}</span>
             </a>
           </motion.li>
         ))}

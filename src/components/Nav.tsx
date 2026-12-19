@@ -4,11 +4,11 @@ import { scroller } from '../lenis'
 import { Magnetic, cut } from './Motion'
 
 const links = [
-  { href: '#about', label: 'Club' },
-  { href: '#services', label: 'Services' },
-  { href: '#barbers', label: 'Barbers' },
-  { href: '#gallery', label: 'Work' },
-  { href: '#contacts', label: 'Contacts' },
+  { href: '#about', label: 'Клуб' },
+  { href: '#services', label: 'Услуги' },
+  { href: '#barbers', label: 'Мастера' },
+  { href: '#gallery', label: 'Работы' },
+  { href: '#contacts', label: 'Контакты' },
 ]
 
 export function Nav() {
@@ -35,13 +35,13 @@ export function Nav() {
         animate={{ y: '0%' }}
         transition={{ duration: 1, ease: cut, delay: 1.5 }}
       >
-        <a href="#top" className="nav__logo" aria-label="Obsidian Barber Club, back to top">
+        <a href="#top" className="nav__logo" aria-label="Obsidian, наверх">
           <svg viewBox="0 0 20 24" width="16" height="19" aria-hidden="true">
             <path d="M10 0l10 12-10 12L0 12z" fill="currentColor" />
           </svg>
           Obsidian
         </a>
-        <nav aria-label="Main">
+        <nav aria-label="Основное меню">
           <ul className="nav__links">
             {links.map((l) => (
               <li key={l.href}>
@@ -53,10 +53,10 @@ export function Nav() {
           </ul>
         </nav>
         <Magnetic href="#booking" className="nav__book">
-          Book a chair
+          Записаться
         </Magnetic>
         <button className="nav__toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
-          {open ? 'Close' : 'Menu'}
+          {open ? 'Закрыть' : 'Меню'}
         </button>
       </motion.header>
 
@@ -71,7 +71,7 @@ export function Nav() {
             transition={{ duration: 0.8, ease: cut }}
           >
             <motion.ul initial="hide" animate="show" variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.35 } } }}>
-              {[...links, { href: '#booking', label: 'Book a chair' }].map((l) => (
+              {[...links, { href: '#booking', label: 'Записаться' }].map((l) => (
                 <li key={l.label} className="menu__item">
                   <motion.a href={l.href} onClick={() => setOpen(false)} variants={{ hide: { y: '105%' }, show: { y: '0%' } }} transition={{ duration: 0.8, ease: cut }}>
                     {l.label}
@@ -80,8 +80,8 @@ export function Nav() {
               ))}
             </motion.ul>
             <div className="menu__foot">
-              <a href="tel:+15550190417">+1 (555) 019-0417</a>
-              <span>Mon–Sat 10–21</span>
+              <a href="tel:+79000190417">+7 900 019-04-17</a>
+              <span>Пн–Сб 10–21</span>
             </div>
           </motion.div>
         )}

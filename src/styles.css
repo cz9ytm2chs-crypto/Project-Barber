@@ -9,7 +9,7 @@
   --bronze: #a87d4a;
   --bronze-hi: #c9a06a;
 
-  --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --display: 'Oswald', 'Arial Narrow', sans-serif;
   --body: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
 
   --pad: clamp(1.25rem, 3.5vw, 3.5rem);
@@ -114,6 +114,9 @@ input {
 .line-mask {
   display: block;
   overflow: hidden;
+  /* room for Cyrillic diacritics (Й, Ё) above the cap height */
+  padding-top: 0.12em;
+  margin-top: -0.12em;
 }
 .line {
   display: block;
@@ -204,7 +207,7 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  font: 400 1.45rem/1 var(--display);
+  font: 700 1.45rem/1 var(--display);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -282,7 +285,7 @@ html.menu-open .nav {
 }
 .menu__item a {
   display: block;
-  font: 400 clamp(2.6rem, 13vw, 5rem) / 1.08 var(--display);
+  font: 700 clamp(2.6rem, 13vw, 5rem) / 1.08 var(--display);
   text-transform: uppercase;
   padding-block: 0.2rem;
 }
@@ -339,7 +342,7 @@ html.menu-open .nav {
 }
 .hero__title {
   position: relative;
-  font: 400 clamp(4.2rem, 13.6vw, 16rem) / 0.86 var(--display);
+  font: 700 clamp(4rem, 11.2vw, 13.5rem) / 0.98 var(--display);
   text-transform: uppercase;
   letter-spacing: -0.005em;
   margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
@@ -378,7 +381,7 @@ html.menu-open .nav {
 }
 .about__title {
   grid-column: 1 / -1;
-  font: 400 clamp(3rem, 8.4vw, 9.5rem) / 0.9 var(--display);
+  font: 700 clamp(3rem, 8.4vw, 9.5rem) / 0.98 var(--display);
   text-transform: uppercase;
 }
 .about__title .line-mask:nth-child(2) {
@@ -434,7 +437,7 @@ html.menu-open .nav {
   padding-top: 1rem;
 }
 .about__stat dt {
-  font: 400 clamp(2.4rem, 4vw, 3.6rem) / 1 var(--display);
+  font: 700 clamp(2.4rem, 4vw, 3.6rem) / 1 var(--display);
 }
 .about__stat dd {
   color: var(--warm);
@@ -455,7 +458,7 @@ html.menu-open .nav {
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 .services__title {
-  font: 400 clamp(4rem, 15vw, 17rem) / 0.82 var(--display);
+  font: 700 clamp(4rem, 15vw, 17rem) / 0.95 var(--display);
   text-transform: uppercase;
   margin-left: -0.04em;
 }
@@ -501,7 +504,7 @@ html.menu-open .nav {
   display: none;
 }
 .svc__name {
-  font: 400 clamp(2rem, 4.6vw, 4.6rem) / 1 var(--display);
+  font: 700 clamp(2rem, 4.6vw, 4.6rem) / 1 var(--display);
   text-transform: uppercase;
   transition: color 0.4s;
 }
@@ -518,7 +521,7 @@ html.menu-open .nav {
   font-size: 0.95rem;
 }
 .svc__price {
-  font: 400 clamp(1.6rem, 2.6vw, 2.4rem) / 1 var(--display);
+  font: 700 clamp(1.6rem, 2.6vw, 2.4rem) / 1 var(--display);
   text-align: right;
 }
 .svc-preview {
@@ -551,7 +554,7 @@ html.menu-open .nav {
   padding: var(--section) var(--pad);
 }
 .barbers__title {
-  font: 400 clamp(3rem, 7.4vw, 8.5rem) / 0.9 var(--display);
+  font: 700 clamp(3rem, 7.4vw, 8.5rem) / 0.98 var(--display);
   text-transform: uppercase;
   margin-bottom: clamp(3rem, 6vw, 6rem);
 }
@@ -594,13 +597,13 @@ html.menu-open .nav {
   top: 0;
   padding: 0.5rem 0.75rem;
   background: var(--black);
-  font: 400 1.05rem/1 var(--display);
+  font: 700 1.05rem/1 var(--display);
   color: var(--bronze-hi);
   letter-spacing: 0.04em;
 }
 .barber__name {
   margin-top: 1.1rem;
-  font: 400 clamp(1.6rem, 2.2vw, 2.2rem) / 1 var(--display);
+  font: 700 clamp(1.6rem, 2.2vw, 2.2rem) / 1 var(--display);
   text-transform: uppercase;
 }
 .barber__role {
@@ -630,7 +633,7 @@ html.menu-open .nav {
   padding: var(--section) var(--pad);
 }
 .gallery__title {
-  font: 400 clamp(3rem, 9vw, 10rem) / 0.86 var(--display);
+  font: 700 clamp(3rem, 9vw, 10rem) / 0.95 var(--display);
   text-transform: uppercase;
   text-align: right;
   margin-bottom: clamp(3rem, 6vw, 6rem);
@@ -668,7 +671,7 @@ html.menu-open .nav {
   padding: var(--section) var(--pad);
 }
 .booking__title {
-  font: 400 clamp(3.4rem, 12vw, 14rem) / 0.84 var(--display);
+  font: 700 clamp(3.4rem, 12vw, 14rem) / 0.95 var(--display);
   text-transform: uppercase;
   margin-bottom: clamp(3rem, 6vw, 5rem);
 }
@@ -686,7 +689,7 @@ html.menu-open .nav {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  font: 400 clamp(1.5rem, 2.2vw, 2rem) / 1 var(--display);
+  font: 700 clamp(1.5rem, 2.2vw, 2rem) / 1 var(--display);
   text-transform: uppercase;
   margin-bottom: 1.25rem;
   padding: 0;
@@ -765,7 +768,7 @@ html.menu-open .nav {
 .opt__face--any {
   display: grid;
   place-items: center;
-  font: 400 1.4rem/1 var(--display);
+  font: 700 1.4rem/1 var(--display);
   color: var(--warm);
 }
 .days {
@@ -795,7 +798,7 @@ html.menu-open .nav {
   color: var(--warm);
 }
 .day__n {
-  font: 400 1.6rem/1 var(--display);
+  font: 700 1.6rem/1 var(--display);
 }
 .day--on {
   background: var(--off);
@@ -877,7 +880,7 @@ html.menu-open .nav {
   gap: 1.25rem;
 }
 .summary__title {
-  font: 400 1.6rem/1 var(--display);
+  font: 700 1.6rem/1 var(--display);
   text-transform: uppercase;
 }
 .summary__list {
@@ -905,7 +908,7 @@ html.menu-open .nav {
   overflow: hidden;
 }
 .summary__total strong {
-  font: 400 3rem/1 var(--display);
+  font: 700 3rem/1 var(--display);
   display: block;
 }
 .summary__btn {
@@ -942,7 +945,7 @@ html.menu-open .nav {
   color: var(--black);
 }
 .booked__title {
-  font: 400 clamp(2.4rem, 5vw, 4.5rem) / 0.95 var(--display);
+  font: 700 clamp(2.4rem, 5vw, 4.5rem) / 0.95 var(--display);
   text-transform: uppercase;
 }
 .booked__line {
@@ -974,7 +977,7 @@ html.menu-open .nav {
   font-size: 1.05rem;
 }
 .contacts__block h2 {
-  font: 400 1.4rem/1 var(--display);
+  font: 700 1.4rem/1 var(--display);
   text-transform: uppercase;
   color: var(--bronze-hi);
   margin-bottom: 0.75rem;
@@ -1001,7 +1004,7 @@ html.menu-open .nav {
 }
 .giant {
   margin: clamp(4rem, 8vw, 7rem) calc(var(--pad) * -1) 0;
-  font: 400 clamp(6rem, 25.5vw, 30rem) / 0.8 var(--display);
+  font: 700 clamp(6rem, 25.5vw, 30rem) / 0.9 var(--display);
   text-transform: uppercase;
   white-space: nowrap;
   text-align: center;
@@ -1064,7 +1067,7 @@ html.menu-open .nav {
 
 @media (max-width: 768px) {
   .hero__title {
-    font-size: clamp(3.6rem, 19vw, 7rem);
+    font-size: clamp(3rem, 15.5vw, 6rem);
   }
   .hero__title .line-mask:nth-child(2) {
     text-align: left;
@@ -1130,11 +1133,14 @@ html.menu-open .nav {
   }
   .svc__name {
     grid-area: name;
-    font-size: 1.75rem;
+    font-size: 1.45rem;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
   }
   .svc__price {
     grid-area: price;
-    font-size: 1.6rem;
+    font-size: 1.35rem;
+    white-space: nowrap;
   }
   .svc__note {
     grid-area: note;

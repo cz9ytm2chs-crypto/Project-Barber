@@ -4,6 +4,7 @@ import { Check } from 'lucide-react'
 import { Img } from '../components/Img'
 import { Lines, cut, glide } from '../components/Motion'
 import { barbers, services } from '../data'
+import { rub } from '../format'
 
 const SLOTS = ['10:00', '10:45', '11:30', '12:15', '13:00', '14:30', '15:15', '16:00', '16:45', '17:30', '18:15', '19:00', '19:45']
 
@@ -52,14 +53,14 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
 
   const svc = services.find((s) => s.id === service)
   const brb = barbers.find((b) => b.id === barber)
-  const dayFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
-  const longFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  const dayFmt = new Intl.DateTimeFormat('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' })
+  const longFmt = new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' })
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const missing = !svc ? 'a service' : !barber ? 'a barber' : !slot ? 'a time' : name.trim().length < 2 ? 'your name' : !/^[+()\d\s-]{7,}$/.test(phone) ? 'a phone number we can call' : ''
+    const missing = !svc ? 'Выберите услугу' : !barber ? 'Выберите мастера' : !slot ? 'Выберите время' : name.trim().length < 2 ? 'Укажите имя' : !/^[+()\d\s-]{7,}$/.test(phone) ? 'Укажите телефон, по которому можно позвонить' : ''
     if (missing) {
-      setError(`Add ${missing} to book the appointment.`)
+      setError(`${missing}, чтобы записаться.`)
       return
     }
     setError('')
@@ -74,7 +75,7 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
 
   return (
     <section className="booking" id="booking" aria-labelledby="booking-title">
-      <Lines id="booking-title" className="booking__title" lines={['Book a chair']} />
+      <Lines id="booking-title" className="booking__title" lines={['Запись']} />
 
       <AnimatePresence mode="wait">
         {booked ? (
@@ -90,15 +91,15 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
             <span className="booked__icon">
               <Check size={28} strokeWidth={2.5} aria-hidden="true" />
             </span>
-            <h3 className="booked__title">Appointment booked</h3>
+            <h3 className="booked__title">Вы записаны</h3>
             <p className="booked__line">
-              {svc?.name} with {brb?.name ?? 'the first available barber'}, {longFmt.format(days[day])} at {slot}.
+              {svc?.name}, мастер {brb?.name ?? 'первый свободный'}, {longFmt.format(days[day])} в {slot}.
             </p>
             <p className="booked__ref">
-              Reference <strong>{booked}</strong>. We will text a reminder to {phone} the evening before.
+              Номер записи <strong>{booked}</strong>. Накануне вечером пришлём напоминание на {phone}.
             </p>
             <button className="btn btn--ghost" onClick={reset}>
-              Book another appointment
+              Записаться ещё раз
             </button>
           </motion.div>
         ) : (
@@ -106,7 +107,7 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
             <div className="booking__steps">
               <fieldset className="step">
                 <legend>
-                  <span className="step__n">1</span> Service
+                  <span className="step__n">1</span> Услуга
                 </legend>
                 <div className="opts opts--services">
                   {services.map((s) => (
@@ -114,7 +115,7 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
                       <input type="radio" name="service" value={s.id} checked={service === s.id} onChange={() => setService(s.id)} />
                       <span className="opt__name">{s.name}</span>
                       <span className="opt__meta">
-                        {s.minutes} min, ${s.price}
+                        {s.minutes} мин, {rub(s.price)}
                       </span>
                     </label>
                   ))}
@@ -123,7 +124,7 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
 
               <fieldset className="step">
                 <legend>
-                  <span className="step__n">2</span> Barber
+                  <span className="step__n">2</span> Мастер
                 </legend>
                 <div className="opts opts--barbers">
                   {barbers.map((b) => (
@@ -158,16 +159,16 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
                     <span className="opt__face opt__face--any" aria-hidden="true">
                       ?
                     </span>
-                    <span className="opt__name">First available</span>
+                    <span className="opt__name">Любой свободный</span>
                   </label>
                 </div>
               </fieldset>
 
               <fieldset className="step">
                 <legend>
-                  <span className="step__n">3</span> Date and time
+                  <span className="step__n">3</span> Дата и время
                 </legend>
-                <div className="days" role="radiogroup" aria-label="Day">
+                <div className="days" role="radiogroup" aria-label="День">
                   {days.map((d, i) => (
                     <button
                       type="button"
@@ -180,13 +181,13 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
                         setSlot('')
                       }}
                     >
-                      <span className="day__wd">{dayFmt.format(d).split(' ')[0]}</span>
+                      <span className="day__wd">{new Intl.DateTimeFormat('ru-RU', { weekday: 'short' }).format(d)}</span>
                       <span className="day__n">{d.getDate()}</span>
                     </button>
                   ))}
                 </div>
                 <p className="days__month">{longFmt.format(days[day])}</p>
-                <div className="slots" role="radiogroup" aria-label="Time">
+                <div className="slots" role="radiogroup" aria-label="Время">
                   {SLOTS.map((t) => {
                     const off = isPast(days[day], t) || isTaken(days[day], t, barber || 'any')
                     return (
@@ -200,7 +201,7 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
                         onClick={() => setSlot(t)}
                       >
                         {t}
-                        {off && <span className="sr-only"> (unavailable)</span>}
+                        {off && <span className="sr-only"> (занято)</span>}
                       </button>
                     )
                   })}
@@ -209,58 +210,58 @@ export function Booking({ service, setService, barber, setBarber }: Props) {
 
               <fieldset className="step">
                 <legend>
-                  <span className="step__n">4</span> Your details
+                  <span className="step__n">4</span> Контакты
                 </legend>
                 <div className="fields">
                   <label className="field">
-                    <span>Name</span>
+                    <span>Имя</span>
                     <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
                   </label>
                   <label className="field">
-                    <span>Phone</span>
-                    <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 555 000 0000" required />
+                    <span>Телефон</span>
+                    <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" inputMode="tel" placeholder="+7 900 000-00-00" required />
                   </label>
                   <label className="field field--wide">
-                    <span>Anything we should know (optional)</span>
-                    <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Growing it out, first time with a fade…" />
+                    <span>Пожелания (необязательно)</span>
+                    <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Отращиваю длину, хочу впервые фейд…" />
                   </label>
                 </div>
               </fieldset>
             </div>
 
-            <aside className="summary" aria-label="Booking summary">
-              <h3 className="summary__title">Your appointment</h3>
+            <aside className="summary" aria-label="Сводка записи">
+              <h3 className="summary__title">Ваша запись</h3>
               <dl className="summary__list">
                 <div>
-                  <dt>Service</dt>
-                  <dd>{svc?.name ?? 'Not chosen'}</dd>
+                  <dt>Услуга</dt>
+                  <dd>{svc?.name ?? 'Не выбрана'}</dd>
                 </div>
                 <div>
-                  <dt>Barber</dt>
-                  <dd>{barber === 'any' ? 'First available' : brb?.name ?? 'Not chosen'}</dd>
+                  <dt>Мастер</dt>
+                  <dd>{barber === 'any' ? 'Любой свободный' : brb?.name ?? 'Не выбран'}</dd>
                 </div>
                 <div>
-                  <dt>When</dt>
-                  <dd>{slot ? `${dayFmt.format(days[day])}, ${slot}` : 'Pick a time'}</dd>
+                  <dt>Когда</dt>
+                  <dd>{slot ? `${dayFmt.format(days[day])}, ${slot}` : 'Выберите время'}</dd>
                 </div>
                 <div>
-                  <dt>Duration</dt>
-                  <dd>{svc ? `${svc.minutes} min` : '—'}</dd>
+                  <dt>Длительность</dt>
+                  <dd>{svc ? `${svc.minutes} мин` : '—'}</dd>
                 </div>
               </dl>
               <div className="summary__total">
-                <span>Total</span>
+                <span>Итого</span>
                 <motion.strong key={svc?.price ?? 0} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4, ease: glide }}>
-                  ${svc?.price ?? 0}
+                  {rub(svc?.price ?? 0)}
                 </motion.strong>
               </div>
               <button type="submit" className="btn btn--bronze summary__btn">
-                Book appointment
+                Записаться
               </button>
               <p className="summary__error" aria-live="polite">
                 {error}
               </p>
-              <p className="summary__fine">Pay at the shop. Free cancellation up to 3 hours before.</p>
+              <p className="summary__fine">Оплата в барбершопе. Отменить запись бесплатно можно за 3 часа.</p>
             </aside>
           </motion.form>
         )}

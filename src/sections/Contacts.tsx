@@ -13,37 +13,37 @@ export function Contacts() {
     <footer className="contacts" id="contacts" ref={ref}>
       <div className="contacts__grid">
         <Rise className="contacts__block">
-          <h2>Find us</h2>
+          <h2>Адрес</h2>
           <address>
-            9 Steel Street
+            Стальная улица, 9
             <br />
-            Warehouse District
+            Складской квартал
           </address>
-          <p className="contacts__hint">Black door, bronze handle, next to the print museum.</p>
+          <p className="contacts__hint">Чёрная дверь с бронзовой ручкой, рядом с музеем печати.</p>
         </Rise>
         <Rise className="contacts__block" delay={0.08}>
-          <h2>Call or write</h2>
-          <a className="ulink" href="tel:+15550190417">+1 (555) 019-0417</a>
+          <h2>Связь</h2>
+          <a className="ulink" href="tel:+79000190417">+7 900 019-04-17</a>
           <a className="ulink" href="mailto:chair@obsidian.example">chair@obsidian.example</a>
           <a className="ulink" href="https://www.instagram.com/" target="_blank" rel="noreferrer">
             Instagram <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </Rise>
         <Rise className="contacts__block" delay={0.16}>
-          <h2>Hours</h2>
+          <h2>Часы работы</h2>
           <table className="hours">
             <tbody>
               <tr>
-                <th scope="row">Monday – Friday</th>
+                <th scope="row">Понедельник – пятница</th>
                 <td>10:00 – 21:00</td>
               </tr>
               <tr>
-                <th scope="row">Saturday</th>
+                <th scope="row">Суббота</th>
                 <td>10:00 – 19:00</td>
               </tr>
               <tr>
-                <th scope="row">Sunday</th>
-                <td>Closed</td>
+                <th scope="row">Воскресенье</th>
+                <td>Выходной</td>
               </tr>
             </tbody>
           </table>
@@ -55,8 +55,8 @@ export function Contacts() {
       </div>
 
       <div className="contacts__base">
-        <p>© 2026 Obsidian Barber Club. Photographs from Unsplash.</p>
-        <a className="ulink" href="#top">Back to top</a>
+        <p>© 2026 Барбершоп Obsidian. Фотографии с Unsplash.</p>
+        <a className="ulink" href="#top">Наверх</a>
       </div>
     </footer>
   )

@@ -26,7 +26,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a href="#main" className="skip">Skip to content</a>
+      <a href="#main" className="skip">Перейти к содержимому</a>
       <Nav />
       <main id="main">
         <Hero />
